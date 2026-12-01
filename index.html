@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8ef">
+  <meta name="description" content="A little pastel Christmas greeting, made with love.">
+  <title>Merry Christmas! | A Little Christmas Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --cream: #fff9f1;
+  --cream-deep: #f9eee2;
+  --paper: #fffefa;
+  --pink: #f5aaa8;
+  --pink-dark: #d9787d;
+  --pink-light: #ffe4df;
+  --mint: #b7d2bf;
+  --mint-dark: #71977e;
+  --red: #d96e73;
+  --gold: #e9bf78;
+  --ink: #795b53;
+  --muted: #a88b7e;
+  --shadow: 0 24px 65px rgba(150, 103, 91, .15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.95) 0 10%, transparent 58%),
+    radial-gradient(circle at 12% 20%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 27%, rgba(255,255,255,.9) 0 2px, transparent 3px),
+    linear-gradient(145deg, #fffdf8 0%, var(--cream) 48%, #fff0ed 100%);
+}
+
+button { font: inherit; }
+
+.page {
+  width: min(100%, 1160px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 66px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  filter: blur(2px);
+  opacity: .38;
+  z-index: -1;
+}
+.page::before { background: #f9d8d1; top: 20%; left: -190px; }
+.page::after { background: #dcebe0; right: -190px; bottom: 12%; }
+
+.garland {
+  position: absolute;
+  top: -2px;
+  left: 7%;
+  right: 7%;
+  height: 62px;
+  border-top: 2px solid #c7a98d;
+  border-radius: 50% 50% 0 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  color: var(--pink-dark);
+  font-size: 22px;
+  pointer-events: none;
+}
+.garland span {
+  padding-top: 13px;
+  text-shadow: 0 2px 0 #fff;
+}
+.garland span:nth-child(even) { color: var(--gold); font-size: 17px; padding-top: 24px; }
+.garland span:nth-child(3n) { color: var(--mint-dark); padding-top: 18px; }
+
+.intro { text-align: center; z-index: 1; }
+.eyebrow {
+  color: var(--mint-dark);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  margin: 5px 0 14px;
+}
+.eyebrow-star { color: var(--gold); padding: 0 5px; }
+h1 {
+  margin: 0;
+  color: var(--pink-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  text-shadow: 0 3px 0 #fff, 0 7px 18px rgba(190, 125, 119, .12);
+}
+h1 span { color: var(--mint-dark); }
+.subtitle {
+  margin: 15px 0 0;
+  color: #9a7b70;
+  font-size: clamp(.9rem, 2vw, 1.04rem);
+  letter-spacing: .015em;
+}
+
+.card-area {
+  width: min(100%, 790px);
+  min-height: 410px;
+  margin: 13px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  perspective: 1300px;
+}
+
+.envelope {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  position: relative;
+  width: min(76vw, 465px);
+  height: 292px;
+  cursor: pointer;
+  padding: 0;
+  filter: drop-shadow(0 22px 24px rgba(174, 113, 105, .17));
+  transition: transform .28s ease, filter .28s ease;
+  z-index: 2;
+}
+.envelope:hover {
+  transform: translateY(-6px) rotate(-.4deg);
+  filter: drop-shadow(0 28px 25px rgba(174, 113, 105, .21));
+}
+.envelope:focus-visible {
+  outline: 3px solid var(--mint-dark);
+  outline-offset: 13px;
+  border-radius: 16px;
+}
+.envelope-back {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(145deg, #f8c4b9, #ee9999);
+  border: 3px solid #e99591;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 7px rgba(255,255,255,.18);
+}
+.envelope-front {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: linear-gradient(145deg, #ffd9d0 0%, #f4aaa6 100%);
+  clip-path: polygon(0 33%, 50% 72%, 100% 33%, 100% 100%, 0 100%);
+  border-radius: 14px;
+}
+.envelope-front::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(255,255,255,.38);
+  clip-path: polygon(0 33%, 50% 72%, 100% 33%, 100% 100%, 0 100%);
+}
+.envelope-flap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 76%;
+  background: linear-gradient(145deg, #ffe8dd, #f6b8ae);
+  clip-path: polygon(0 0, 100% 0, 50% 76%);
+  transform-origin: top center;
+  transition: transform .75s cubic-bezier(.2,.75,.25,1), z-index .1s .25s;
+  z-index: 5;
+  border-radius: 14px 14px 0 0;
+}
+.letter {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 7%;
+  height: 84%;
+  background:
+    radial-gradient(circle at 12% 15%, #fff3e9 0 2px, transparent 3px),
+    var(--paper);
+  border: 1px solid #f1d8cb;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(127, 83, 72, .12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 24px 14px;
+  transform: translateY(0);
+  transition: transform .8s cubic-bezier(.18,.8,.25,1) .15s;
+  z-index: 2;
+}
+.letter-holly { color: var(--mint-dark); font-size: 2.1rem; line-height: 1; }
+.letter-title {
+  color: var(--pink-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+.letter-divider { color: var(--gold); font-size: .9rem; letter-spacing: .18em; }
+.letter-message {
+  color: #80645a;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  line-height: 1.65;
+  text-align: center;
+}
+.letter-heart { color: var(--pink-dark); font-size: 1.35rem; }
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff8e9;
+  background: var(--mint-dark);
+  border: 4px solid #dceadd;
+  box-shadow: 0 4px 10px rgba(95, 120, 96, .22);
+  z-index: 6;
+  transition: opacity .25s ease;
+  font-size: 1.15rem;
+}
+.envelope.is-open { cursor: default; }
+.envelope.is-open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope.is-open .letter {
+  transform: translateY(-52px);
+  z-index: 6;
+}
+.envelope.is-open .envelope-seal { opacity: 0; }
+
+.instruction {
+  margin: -1px 0 0;
+  color: #a16e68;
+  font-size: .94rem;
+  text-align: center;
+  letter-spacing: .01em;
+}
+.status { margin: 11px 0 0; color: #a18a7f; font-size: .82rem; }
+.status span { color: var(--pink-dark); }
+
+.close-button {
+  margin-top: 19px;
+  padding: 12px 25px;
+  color: #fffefa;
+  background: linear-gradient(135deg, #83aa8e, #6f977b);
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #527d66, 0 9px 18px rgba(82,125,102,.15);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.close-button:hover { transform: translateY(2px); box-shadow: 0 3px 0 #527d66, 0 6px 12px rgba(82,125,102,.12); }
+
+.tree {
+  position: absolute;
+  width: 116px;
+  height: 210px;
+  bottom: 28px;
+  opacity: .92;
+  filter: drop-shadow(0 7px 7px rgba(95,125,95,.1));
+}
+.tree-left { left: 2%; }
+.tree-layer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 48px solid transparent;
+  border-right: 48px solid transparent;
+  border-bottom: 76px solid #9dbda5;
+}
+.layer-one { top: 30px; border-left-width: 34px; border-right-width: 34px; border-bottom-width: 58px; border-bottom-color: #bdd3bb; }
+.layer-two { top: 68px; border-bottom-color: #8eaf98; }
+.layer-three { top: 108px; border-left-width: 60px; border-right-width: 60px; border-bottom-width: 83px; border-bottom-color: #a5c2a9; }
+.star { position: absolute; top: 0; left: 48px; color: #e8bd70; font-size: 27px; text-shadow: 0 2px 0 #fff; }
+.trunk { position: absolute; width: 16px; height: 30px; background: #b98b6a; left: 50px; bottom: 0; border-radius: 3px; }
+
+.gifts {
+  position: absolute;
+  right: 3%;
+  bottom: 34px;
+  width: 130px;
+  height: 105px;
+}
+.gift {
+  position: absolute;
+  bottom: 0;
+  width: 58px;
+  height: 47px;
+  border-radius: 5px;
+  background: #e99b9b;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
+}
+.gift::before { content: ""; position: absolute; left: 24px; top: 0; width: 10px; height: 100%; background: #fff2df; }
+.gift::after { content: "♡"; position: absolute; top: -26px; left: 17px; color: #d77a7e; font-size: 25px; }
+.gift i { position: absolute; top: -7px; left: -4px; width: 66px; height: 11px; background: #f3b7a8; border-radius: 4px; }
+.gift-pink { left: 0; }
+.gift-mint { right: 0; bottom: 8px; background: #a8c9b5; transform: scale(.78); }
+.gift-mint::before { background: #fff7e9; }
+.gift-mint::after { color: #6f9d83; }
+
+.snowflake { position: absolute; color: #e8b7a9; opacity: .65; user-select: none; pointer-events: none; }
+.snowflake-one { left: 10%; top: 30%; font-size: 2.7rem; }
+.snowflake-two { right: 11%; top: 24%; font-size: 2.3rem; }
+.snowflake-three { right: 8%; bottom: 23%; font-size: 2.9rem; }
+
+footer {
+  margin-top: auto;
+  padding-top: 27px;
+  color: #ae978b;
+  font-size: .74rem;
+  letter-spacing: .06em;
+}
+footer span { color: var(--pink-dark); }
+
+[hidden] { display: none !important; }
+
+@media (max-width: 700px) {
+  .page { padding: 52px 16px 22px; }
+  .card-area { min-height: 340px; margin-top: 10px; }
+  .envelope { height: 225px; width: min(82vw, 390px); }
+  .envelope.is-open .letter { transform: translateY(-40px); }
+  .tree { transform: scale(.62); transform-origin: bottom left; left: -25px; bottom: 5px; }
+  .gifts { transform: scale(.66); transform-origin: bottom right; right: -18px; bottom: 5px; }
+  .snowflake-one { left: 3%; top: 34%; font-size: 1.7rem; }
+  .snowflake-two { right: 4%; top: 29%; font-size: 1.5rem; }
+  .snowflake-three { right: 4%; bottom: 17%; font-size: 1.8rem; }
+  .instruction { max-width: 285px; line-height: 1.55; }
+}
+
+@media (max-width: 390px) {
+  .page { padding-left: 12px; padding-right: 12px; }
+  .card-area { min-height: 305px; }
+  .envelope { height: 195px; }
+  .envelope.is-open .letter { transform: translateY(-34px); }
+  .letter { gap: 7px; padding: 15px 9px; }
+  .letter-holly { font-size: 1.7rem; }
+}
+
+/* Prompt 02 - corrected animation layer */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 30;
+}
+.snowflake-fall {
+  position: absolute;
+  top: -30px;
+  left: var(--snow-left);
+  color: var(--snow-color, #e7d8d2);
+  font-size: var(--snow-size);
+  line-height: 1;
+  opacity: var(--snow-opacity);
+  text-shadow: 0 1px 7px rgba(180, 205, 190, .38);
+  animation: snow-fall var(--snow-duration) linear var(--snow-delay) infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -35px, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--snow-drift), 50vh, 0) rotate(180deg); }
+  100% { transform: translate3d(calc(var(--snow-drift) * -.35), 105vh, 0) rotate(360deg); }
+}
+@keyframes gentle-twinkle {
+  0%, 100% { opacity: .55; filter: drop-shadow(0 0 0 rgba(233,191,120,0)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 7px rgba(233,191,120,.8)); }
+}
+@keyframes tree-sway-gentle {
+  0%, 100% { rotate: -1deg; }
+  50% { rotate: 1deg; }
+}
+@keyframes gift-float-gentle {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+@keyframes message-appear {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}
+
+/* The envelope's V4 dimensions and letter offsets are intentionally unchanged. */
+.snowflake-one, .snowflake-two, .snowflake-three, .star {
+  animation: gentle-twinkle 2.8s ease-in-out infinite;
+}
+.snowflake-two { animation-delay: .7s; }
+.snowflake-three { animation-delay: 1.3s; }
+.tree-left { animation: tree-sway-gentle 6s ease-in-out infinite; }
+.gifts { animation: gift-float-gentle 3.7s ease-in-out infinite; }
+.gift-mint { animation: gift-float-gentle 3.2s ease-in-out infinite; }
+
+.envelope.is-open .letter-holly,
+.envelope.is-open .letter-title,
+.envelope.is-open .letter-divider,
+.envelope.is-open .letter-message,
+.envelope.is-open .letter-heart {
+  opacity: 1;
+  animation: message-appear .45s ease both;
+}
+.envelope.is-open .letter-holly { animation-delay: .12s; }
+.envelope.is-open .letter-title { animation-delay: .2s; }
+.envelope.is-open .letter-divider { animation-delay: .28s; }
+.envelope.is-open .letter-message { animation-delay: .36s; }
+.envelope.is-open .letter-heart { animation-delay: .44s; }
+
+/* Visible snow contrast without changing the pastel palette. */
+.snowflake-fall:nth-child(3n) { color: #d5e6d8; }
+.snowflake-fall:nth-child(3n + 1) { color: #f1c8c1; }
+.snowflake-fall:nth-child(3n + 2) { color: #ffffff; }
+
+
+
+/* Accessibility: keep motion visible but make it slower and gentler when requested. */
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-fall {
+    animation-duration: 32s !important;
+  }
+  .snowflake-one, .snowflake-two, .snowflake-three, .star {
+    animation-duration: 6s !important;
+  }
+  .tree-left, .gifts, .gift-mint {
+    animation-duration: 10s !important;
+  }
+  .envelope, .envelope-flap, .letter, .envelope-seal {
+    transition-duration: .55s !important;
+  }
+}
+
+/* Personal message editor */
+.letter-sender {
+  color: #9b7b70;
+  font-size: .78rem;
+  font-style: italic;
+  text-align: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.customize-panel {
+  width: min(100%, 470px);
+  margin: 24px auto 0;
+  padding: 22px 24px 18px;
+  text-align: left;
+  background: rgba(255, 252, 247, .94);
+  border: 1px solid #f0ddd2;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(127, 83, 72, .08);
+}
+.customize-panel h2 {
+  margin: 0;
+  color: #a96f70;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  text-align: center;
+}
+.customize-panel h2 span { color: #d98e9a; }
+.customize-panel > p {
+  margin: 7px 0 17px;
+  color: #9a857c;
+  font-size: .82rem;
+  text-align: center;
+  line-height: 1.5;
+}
+.customize-panel form { display: flex; flex-direction: column; gap: 7px; }
+.customize-panel label {
+  margin-top: 5px;
+  color: #806b62;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.customize-panel input,
+.customize-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 12px;
+  color: #705d55;
+  background: #fff;
+  border: 1px solid #ead8ce;
+  border-radius: 10px;
+  font: inherit;
+  font-size: .9rem;
+  outline: none;
+}
+.customize-panel textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+.customize-panel input:focus,
+.customize-panel textarea:focus { border-color: #c9959a; box-shadow: 0 0 0 3px rgba(201,149,154,.15); }
+.customize-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 8px; }
+.apply-button, .reset-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 17px;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.apply-button { flex: 1; color: #fffefa; background: linear-gradient(135deg, #d995a0, #c77f8d); box-shadow: 0 3px 0 #b76f7c; }
+.reset-button { color: #6f9279; background: #e9f1e8; }
+.apply-button:hover, .reset-button:hover { filter: brightness(.97); transform: translateY(1px); }
+.edit-feedback { min-height: 1.2em; margin: 5px 0 0; color: #8a9b82; font-size: .76rem; text-align: center; }
+@media (max-width: 480px) {
+  .customize-panel { padding: 19px 16px 15px; margin-top: 18px; }
+  .customize-actions { flex-direction: column; }
+  .apply-button, .reset-button { width: 100%; }
+}
+
+
+/* Christmas Card Studio additions */
+.editor-divider{display:flex;align-items:center;gap:10px;margin:15px 0 5px;color:#b17f7b;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.editor-divider:before,.editor-divider:after{content:"";height:1px;background:#efdcd2;flex:1}
+.editor-select{width:100%;padding:11px 12px;border:1px solid #ead8ce;border-radius:10px;background:#fff;color:#705d55;font:inherit;font-size:.9rem}
+.sticker-picker{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 7px}
+.sticker-choice{width:42px;height:42px;border:1px solid #eedbd2;border-radius:12px;background:#fff;font-size:1.35rem;cursor:pointer;transition:transform .15s,border-color .15s}
+.sticker-choice:hover{transform:translateY(-2px)}.sticker-choice.active{border:2px solid #d995a0;background:#fff0ef;box-shadow:0 0 0 3px rgba(217,149,160,.12)}
+.card-sticker{position:absolute;z-index:8;left:calc(50% + 145px);top:calc(50% - 145px);font-size:2.2rem;pointer-events:none;filter:drop-shadow(0 3px 4px #b98b6a33);transition:transform .25s}
+.envelope[data-color="mint"] .envelope-back{background:linear-gradient(145deg,#d5ead8,#9fc8ad);border-color:#91b99d}.envelope[data-color="mint"] .envelope-front{background:linear-gradient(145deg,#e7f3e5,#b7d7bf)}.envelope[data-color="mint"] .envelope-flap{background:linear-gradient(145deg,#f1f8ed,#c6e0c9)}
+.envelope[data-color="lavender"] .envelope-back{background:linear-gradient(145deg,#ded5f2,#b5a6d8);border-color:#b3a2d5}.envelope[data-color="lavender"] .envelope-front{background:linear-gradient(145deg,#eee8fa,#c9bde8)}.envelope[data-color="lavender"] .envelope-flap{background:linear-gradient(145deg,#f6f1ff,#d9cef0)}
+.envelope[data-color="cream"] .envelope-back{background:linear-gradient(145deg,#f3e2bd,#d8bd8d);border-color:#d4b987}.envelope[data-color="cream"] .envelope-front{background:linear-gradient(145deg,#fff2d7,#e8d2a7)}.envelope[data-color="cream"] .envelope-flap{background:linear-gradient(145deg,#fff8e9,#efdfbf)}
+.envelope[data-color="berry"] .envelope-back{background:linear-gradient(145deg,#e99da5,#c96b7c);border-color:#c96b7c}.envelope[data-color="berry"] .envelope-front{background:linear-gradient(145deg,#f6c1c4,#df8794)}.envelope[data-color="berry"] .envelope-flap{background:linear-gradient(145deg,#ffe0df,#eaa4ad)}
+.envelope[data-font="sans"] .letter-title,.envelope[data-font="sans"] .letter-message{font-family:"DM Sans",sans-serif}.envelope[data-font="script"] .letter-title,.envelope[data-font="script"] .letter-message{font-family:"Playfair Display",cursive;font-style:italic}
+body.effect-sparkle .snowflake-fall{color:#e8bf78!important;text-shadow:0 0 9px #fff,0 0 12px #e8bf78}body.effect-hearts .snowflake-fall{color:#e89ba7!important}body.effect-none .snowflake-fall{display:none}
+.audio-note{margin:8px 0 0;color:#b39b91;font-size:.72rem;text-align:center}
+.export-actions{margin-top:10px}.export-actions button{min-height:42px}
+@media(max-width:700px){.card-sticker{left:calc(50% + 100px);top:calc(50% - 120px);font-size:1.8rem}}
+
+
+/* Christmas Card Studio V2: extra interactive experiences */
+.letter-photo{width:74px;height:74px;object-fit:cover;border:3px solid #fff;border-radius:12px;box-shadow:0 3px 12px #8b6b6030;margin-bottom:2px}
+.extra-studio{width:min(100%,980px);margin:42px auto 12px}.studio-heading{text-align:center;margin-bottom:18px}.studio-heading h2{font-family:"Playfair Display",serif;color:#a96f70;font-size:1.65rem;margin:5px 0}.studio-heading h2 span{color:#d98e9a}.studio-heading>p:last-child{color:#9a857c;font-size:.88rem;margin:7px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.feature-card{background:rgba(255,252,247,.96);border:1px solid #f0ddd2;border-radius:18px;padding:18px;box-shadow:0 7px 20px rgba(127,83,72,.06);display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0}.feature-icon{font-size:1.65rem;text-align:center}.feature-card h3{text-align:center;color:#a96f70;font-family:"Playfair Display",serif;font-size:1.1rem;margin:0}.feature-card>p{color:#9a857c;font-size:.79rem;line-height:1.45;text-align:center;margin:0 0 4px}.feature-card label{font-size:.78rem;font-weight:700;color:#806b62;margin-top:3px}.feature-card input,.feature-card textarea{width:100%;box-sizing:border-box;border:1px solid #ead8ce;border-radius:9px;background:#fff;padding:9px 10px;color:#705d55;font:inherit;font-size:.84rem;min-width:0}.feature-card textarea{resize:vertical}.feature-button,.upload-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:999px;padding:10px 14px;background:linear-gradient(135deg,#d995a0,#c77f8d);color:white;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #b76f7c}.upload-button{margin:4px auto;cursor:pointer}.text-button{border:0;background:none;color:#9b7770;text-decoration:underline;cursor:pointer;font:inherit;font-size:.78rem}.feature-hint{font-size:.72rem!important;color:#a18a7f!important}.secret-reveal{padding:11px;background:#fff0f0;border:1px dashed #e5b6b7;border-radius:10px;color:#a96f70!important;font-family:"Playfair Display",serif;font-size:.94rem!important;white-space:pre-wrap}.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}.countdown div{background:#fff1ed;border-radius:10px;padding:9px 3px;text-align:center}.countdown strong{display:block;color:#bd7b83;font-size:1.15rem;font-variant-numeric:tabular-nums}.countdown span{display:block;color:#a18a7f;font-size:.63rem;margin-top:2px}.gift-surprise,.snowglobe-button{border:0;background:transparent;cursor:pointer;position:relative;align-self:center;padding:4px}.gift-box{display:block;font-size:4rem;transition:transform .45s}.gift-surprise.opened .gift-box{transform:rotate(-15deg) scale(1.22)}.gift-burst{position:absolute;inset:-5px -20px auto;font-size:1.1rem;white-space:nowrap;animation:burst-pop .55s ease both}.gift-message{min-height:1.2em;color:#a96f70!important}.postcard-preview{position:relative;margin-top:8px;padding:18px 12px 12px;background:#fffaf0;border:1px solid #e8d7b9;border-radius:7px;box-shadow:0 3px 8px #8b6b6014;display:flex;flex-direction:column;gap:8px;min-height:105px;transform:rotate(-1deg)}.postcard-preview:after{content:"✧  ·  ✧  ·  ✧";color:#d9b77e;font-size:.7rem;letter-spacing:.15em}.postcard-preview strong{font-family:"Playfair Display",serif;color:#a96f70;font-size:1rem}.postcard-preview span{font-size:.72rem;color:#8e7a70}.postcard-stamp{position:absolute;right:9px;top:8px;width:39px;height:43px;border:1px dashed #d9a2a1;color:#c47e85;display:grid;place-items:center;font-size:1.1rem;transform:rotate(5deg)}.postcard-stamp small{font-size:.45rem}.snowglobe{width:132px;height:132px;border-radius:50%;border:5px solid #d7e7dc;background:radial-gradient(circle at 35% 25%,#fff 0 3%,#f5fbf7 4%,#dcefe7 70%,#c3ddd1 100%);box-shadow:inset -8px -8px 18px #8fb7a433,0 5px 12px #8b6b6020;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}.globe-tree{font-size:3.3rem;z-index:1;margin-top:14px}.globe-snow{position:absolute;inset:16px 4px auto;color:#a6c8bc;font-size:.9rem;letter-spacing:.3em;animation:globe-drift 2.5s ease-in-out infinite alternate}.globe-base{position:absolute;bottom:0;left:0;right:0;height:22px;background:#c88e91;color:#fff;text-align:center;font-size:.85rem;padding-top:2px}.snowglobe-button.shaking .snowglobe{animation:globe-shake .65s ease}.snowglobe-button.shaking .globe-snow{animation:globe-snowstorm .65s ease}.snowglobe-button.shaking .globe-tree{animation:globe-tree-wiggle .65s ease}
+@keyframes burst-pop{0%{opacity:0;transform:scale(.3) translateY(15px)}70%{opacity:1;transform:scale(1.2) translateY(-10px)}100%{opacity:1;transform:scale(1) translateY(-8px)}}@keyframes globe-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}@keyframes globe-snowstorm{to{transform:translateY(45px) rotate(170deg);opacity:.95}}@keyframes globe-tree-wiggle{50%{transform:rotate(8deg) scale(1.06)}}@keyframes globe-drift{to{transform:translate(8px,10px)}}
+@media(max-width:760px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.extra-studio{margin-top:32px}}@media(max-width:480px){.feature-grid{grid-template-columns:1fr}.feature-card{padding:17px 19px}.studio-heading h2{font-size:1.4rem}}
+
+</style>
+  <script>
+const envelope = document.getElementById("envelope");
+const closeButton = document.getElementById("closeButton");
+const instruction = document.getElementById("instruction");
+const statusMessage = document.getElementById("status");
+const snowLayer = document.getElementById("snowLayer");
+
+function createSnowfall() {
+  if (!snowLayer) return;
+
+  const flakeCount = window.innerWidth < 600 ? 18 : 30;
+  const snowSymbols = ["❄", "✧", "·", "❅"];
+
+  for (let i = 0; i < flakeCount; i += 1) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake-fall";
+    flake.textContent = snowSymbols[i % snowSymbols.length];
+
+    flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
+    flake.style.setProperty("--snow-size", `${10 + Math.random() * 9}px`);
+    flake.style.setProperty("--snow-duration", `${12 + Math.random() * 12}s`);
+    flake.style.setProperty("--snow-delay", `${-Math.random() * 24}s`);
+    flake.style.setProperty("--snow-opacity", `${0.45 + Math.random() * 0.4}`);
+    flake.style.setProperty("--snow-drift", `${-42 + Math.random() * 84}px`);
+
+    snowLayer.appendChild(flake);
+  }
+}
+
+function openCard() {
+  if (!envelope || !closeButton || !instruction || !statusMessage) return;
+  if (envelope.classList.contains("is-open")) return;
+
+  envelope.classList.add("is-open");
+  envelope.setAttribute("aria-expanded", "true");
+  envelope.setAttribute("aria-label", "Christmas card is open");
+  instruction.textContent = "A special wish, just for you";
+  statusMessage.textContent = "Sending you warmth, joy, and a little Christmas magic ♥";
+  closeButton.hidden = false;
+}
+
+function closeCard() {
+  if (!envelope || !closeButton || !instruction || !statusMessage) return;
+  envelope.classList.remove("is-open");
+  envelope.setAttribute("aria-expanded", "false");
+  envelope.setAttribute("aria-label", "Open your Christmas card");
+  instruction.textContent = "Click the envelope to open your Christmas card";
+  statusMessage.innerHTML = 'A little surprise is waiting inside <span>♡</span>';
+  closeButton.hidden = true;
+}
+
+createSnowfall();
+
+// Guard event binding so the script remains safe if an element is absent.
+if (envelope) envelope.addEventListener("click", openCard);
+if (closeButton) closeButton.addEventListener("click", closeCard);
+
+
+// Personalize the greeting card with the visitor's own words.
+const customizeForm = document.getElementById("customizeForm");
+const titleInput = document.getElementById("customTitle");
+const messageInput = document.getElementById("customMessage");
+const senderInput = document.getElementById("customSender");
+const letterTitle = document.getElementById("letterTitle");
+const letterMessage = document.getElementById("letterMessage");
+const letterSender = document.getElementById("letterSender");
+const editFeedback = document.getElementById("editFeedback");
+const resetCardButton = document.getElementById("resetCard");
+
+const defaultCard = {
+  title: "A little Christmas wish",
+  message: "Wishing You a Merry Christmas
+and a Happy New Year!",
+  sender: ""
+};
+
+function updateLetter() {
+  if (!letterTitle || !letterMessage || !letterSender) return;
+  letterTitle.textContent = titleInput && titleInput.value.trim() ? titleInput.value.trim() : defaultCard.title;
+  // textContent prevents user-entered text from being interpreted as HTML.
+  letterMessage.textContent = messageInput && messageInput.value.trim() ? messageInput.value.trim() : defaultCard.message;
+  letterMessage.style.whiteSpace = "pre-line";
+  const sender = senderInput ? senderInput.value.trim() : "";
+  letterSender.textContent = sender ? `With love, ${sender}` : "";
+  letterSender.hidden = !sender;
+}
+
+if (customizeForm) {
+  customizeForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    updateLetter();
+    if (editFeedback) editFeedback.textContent = "Your message has been added to the card! ♡";
+  });
+}
+
+if (resetCardButton) {
+  resetCardButton.addEventListener("click", () => {
+    if (titleInput) titleInput.value = defaultCard.title;
+    if (messageInput) messageInput.value = defaultCard.message;
+    if (senderInput) senderInput.value = defaultCard.sender;
+    updateLetter();
+    if (editFeedback) editFeedback.textContent = "The original Christmas message has been restored.";
+  });
+}
+
+
+// Card studio: colors, typography, stickers, atmosphere, PNG export and opt-in music.
+const cardColor = document.getElementById("cardColor");
+const cardFont = document.getElementById("cardFont");
+const cardEffect = document.getElementById("cardEffect");
+const cardSticker = document.getElementById("cardSticker");
+const stickerPicker = document.getElementById("stickerPicker");
+const downloadCard = document.getElementById("downloadCard");
+const musicToggle = document.getElementById("musicToggle");
+
+if (envelope) envelope.dataset.color = "pink";
+if (envelope) envelope.dataset.font = "serif";
+
+if (cardColor) cardColor.addEventListener("change", () => { if (envelope) envelope.dataset.color = cardColor.value; });
+if (cardFont) cardFont.addEventListener("change", () => { if (envelope) envelope.dataset.font = cardFont.value; });
+if (cardEffect) cardEffect.addEventListener("change", () => {
+  document.body.classList.remove("effect-sparkle", "effect-hearts", "effect-none");
+  if (cardEffect.value !== "snow") document.body.classList.add(`effect-${cardEffect.value}`);
+  if (snowLayer) snowLayer.querySelectorAll(".snowflake-fall").forEach((flake) => {
+    flake.textContent = cardEffect.value === "hearts" ? "♥" : (cardEffect.value === "sparkle" ? "✧" : "❄");
+  });
+});
+if (stickerPicker) stickerPicker.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-sticker]");
+  if (!button || !cardSticker) return;
+  cardSticker.textContent = button.dataset.sticker;
+  stickerPicker.querySelectorAll(".sticker-choice").forEach((item) => item.classList.toggle("active", item === button));
+});
+
+// Export a self-contained PNG using SVG + Canvas; no library or server required.
+if (downloadCard) downloadCard.addEventListener("click", () => {
+  const title = (letterTitle?.textContent || defaultCard.title).trim();
+  const message = (letterMessage?.textContent || defaultCard.message).trim();
+  const sender = (letterSender?.textContent || "").trim();
+  const sticker = cardSticker?.textContent || "🎄";
+  const palette = {
+    pink: ["#fff7f2", "#f5aaa8", "#d9787d"], mint: ["#f3faf2", "#b7d2bf", "#71977e"],
+    lavender: ["#f8f4ff", "#c9bde8", "#8b79b5"], cream: ["#fff9e9", "#e8d2a7", "#a98a55"],
+    berry: ["#fff3f3", "#df8794", "#a94e65"]
+  };
+  const colors = palette[cardColor?.value || "pink"] || palette.pink;
+  const esc = (value) => value.replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[ch]));
+  const lines = message.split("
+").slice(0, 5);
+  const lineSvg = lines.map((line, i) => `<text x="450" y="${410 + i*48}" text-anchor="middle" class="message">${esc(line)}</text>`).join("");
+  const font = cardFont?.value === "sans" ? "Arial, sans-serif" : "Georgia, serif";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="#fffdf8"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="16"/></filter></defs><rect width="900" height="1100" rx="42" fill="url(#bg)"/><g fill="#e8bf78" opacity=".8"><text x="90" y="130" font-size="38">✦</text><text x="770" y="180" font-size="44">✧</text><text x="120" y="930" font-size="34">❄</text><text x="760" y="900" font-size="38">✦</text></g><text x="450" y="190" text-anchor="middle" font-family="Georgia,serif" font-size="58" fill="${colors[2]}">Merry Christmas!</text><rect x="125" y="270" width="650" height="650" rx="34" fill="#9b7770" opacity=".12" filter="url(#shadow)"/><rect x="125" y="250" width="650" height="650" rx="34" fill="#fffefa" stroke="${colors[1]}" stroke-width="8"/><text x="450" y="340" text-anchor="middle" font-size="70">${esc(sticker)}</text><text x="450" y="385" text-anchor="middle" font-family="${font}" font-size="34" font-weight="bold" fill="${colors[2]}">${esc(title)}</text><path d="M300 400 H600" stroke="#e8bf78" stroke-width="3" stroke-linecap="round"/>${lineSvg}<text x="450" y="760" text-anchor="middle" font-size="34" fill="${colors[2]}">♥</text><text x="450" y="820" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" fill="#9b7b70">${esc(sender)}</text><text x="450" y="1010" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#a88b7e">Made with love and Christmas magic</text></svg>`;
+  const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const image = new Image();
+  image.onload = () => {
+    const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 1100;
+    const context = canvas.getContext("2d"); context.fillStyle = colors[0]; context.fillRect(0,0,900,1100); context.drawImage(image,0,0);
+    URL.revokeObjectURL(url);
+    canvas.toBlob((png) => {
+      if (!png) return;
+      const link = document.createElement("a"); link.href = URL.createObjectURL(png); link.download = "my-christmas-card.png"; link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      if (editFeedback) editFeedback.textContent = "Your Christmas card PNG is ready! ♡";
+    }, "image/png");
+  };
+  image.onerror = () => { URL.revokeObjectURL(url); if (editFeedback) editFeedback.textContent = "PNG export could not be completed in this browser."; };
+  image.src = url;
+});
+
+// Original, synthesized bell-like melody. Audio starts only after the visitor presses Play.
+let musicContext = null;
+let musicTimer = null;
+let musicStep = 0;
+const melody = [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0, 0, 0, 698.46, 698.46, 698.46, 698.46, 698.46, 659.25, 659.25, 659.25, 659.25, 587.33, 587.33, 659.25, 587.33, 0, 783.99, 0];
+function playNote(frequency) {
+  if (!musicContext || !frequency) return;
+  const oscillator = musicContext.createOscillator(); const gain = musicContext.createGain();
+  oscillator.type = "sine"; oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0.0001, musicContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.075, musicContext.currentTime + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, musicContext.currentTime + 0.28);
+  oscillator.connect(gain); gain.connect(musicContext.destination);
+  oscillator.start(); oscillator.stop(musicContext.currentTime + 0.3);
+}
+function stopMusic() {
+  if (musicTimer) window.clearInterval(musicTimer);
+  musicTimer = null;
+  if (musicContext) musicContext.suspend();
+  if (musicToggle) { musicToggle.textContent = "♫ Play Christmas music"; musicToggle.setAttribute("aria-pressed", "false"); }
+}
+if (musicToggle) musicToggle.addEventListener("click", async () => {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) { if (editFeedback) editFeedback.textContent = "Audio is not supported in this browser."; return; }
+  if (musicTimer) { stopMusic(); return; }
+  musicContext = musicContext || new AudioContextClass();
+  await musicContext.resume();
+  musicToggle.textContent = "♫ Pause Christmas music"; musicToggle.setAttribute("aria-pressed", "true");
+  musicTimer = window.setInterval(() => { playNote(melody[musicStep % melody.length]); musicStep += 1; }, 330);
+  playNote(melody[musicStep % melody.length]); musicStep += 1;
+});
+
+
+// V2 interactive features: secret note, local photo preview, countdown, gift, postcard and snow globe.
+const secretInput=document.getElementById("secretInput");
+const secretButton=document.getElementById("secretButton");
+const secretReveal=document.getElementById("secretReveal");
+if(secretButton&&secretInput&&secretReveal){secretButton.addEventListener("click",()=>{const note=secretInput.value.trim();if(!note){secretReveal.hidden=false;secretReveal.textContent="Write a little wish first, then reveal it ♡";return;}secretReveal.textContent=secretReveal.hidden?note:"Your secret wish is tucked away safely ♡";secretReveal.hidden=!secretReveal.hidden;secretButton.textContent=secretReveal.hidden?"Reveal secret ✨":"Hide secret ♡";});}
+
+const photoUpload=document.getElementById("photoUpload"),letterPhoto=document.getElementById("letterPhoto"),removePhoto=document.getElementById("removePhoto"),photoStatus=document.getElementById("photoStatus");
+let photoObjectUrl=null;
+if(photoUpload&&letterPhoto){photoUpload.addEventListener("change",()=>{const file=photoUpload.files&&photoUpload.files[0];if(!file)return;if(!file.type.startsWith("image/")){if(photoStatus)photoStatus.textContent="Please choose an image file.";return;}if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=URL.createObjectURL(file);letterPhoto.src=photoObjectUrl;letterPhoto.hidden=false;if(removePhoto)removePhoto.hidden=false;if(photoStatus)photoStatus.textContent="Photo added to your greeting card ♡";});}
+if(removePhoto){removePhoto.addEventListener("click",()=>{if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=null;if(letterPhoto){letterPhoto.removeAttribute("src");letterPhoto.hidden=true;}if(photoUpload)photoUpload.value="";removePhoto.hidden=true;if(photoStatus)photoStatus.textContent="Your photo has been removed.";});}
+
+function updateChristmasCountdown(){const now=new Date();let year=now.getFullYear();let target=new Date(year,11,25,0,0,0);if(now>=target){year+=1;target=new Date(year,11,25,0,0,0);}let diff=Math.max(0,target-now);const values={countDays:Math.floor(diff/86400000),countHours:Math.floor(diff/3600000)%24,countMinutes:Math.floor(diff/60000)%60,countSeconds:Math.floor(diff/1000)%60};Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,"0");});const yearEl=document.getElementById("countdownYear");if(yearEl)yearEl.textContent=`Until December 25, ${year}`;}
+updateChristmasCountdown();window.setInterval(updateChristmasCountdown,1000);
+
+const giftButton=document.getElementById("giftButton"),giftBurst=document.getElementById("giftBurst"),giftMessage=document.getElementById("giftMessage");
+const giftWishes=["You deserve all the joy in the world! 💖","May your days sparkle with happiness! ✨","Sending you a warm Christmas hug! 🤗","Wishing you little miracles and big smiles! ⭐"];
+if(giftButton){giftButton.addEventListener("click",()=>{giftButton.classList.add("opened");if(giftBurst){giftBurst.hidden=false;giftBurst.animate([{transform:"scale(.3)",opacity:0},{transform:"scale(1.15)",opacity:1},{transform:"scale(1)",opacity:1}],{duration:550,easing:"ease-out"});}if(giftMessage)giftMessage.textContent=giftWishes[Math.floor(Math.random()*giftWishes.length)];});}
+
+const postcardTo=document.getElementById("postcardTo"),postcardFrom=document.getElementById("postcardFrom");
+function updatePostcard(){const to=document.getElementById("postcardAddress"),from=document.getElementById("postcardSignature");if(to)to.textContent=`To: ${postcardTo&&postcardTo.value.trim()?postcardTo.value.trim():"Someone special"}`;if(from)from.textContent=`From: ${postcardFrom&&postcardFrom.value.trim()?postcardFrom.value.trim():"You ♡"}`;}
+[postcardTo,postcardFrom].forEach(input=>{if(input)input.addEventListener("input",updatePostcard);});
+
+const snowglobeButton=document.getElementById("snowglobeButton"),globeStatus=document.getElementById("globeStatus");
+if(snowglobeButton){snowglobeButton.addEventListener("click",()=>{snowglobeButton.classList.remove("shaking");void snowglobeButton.offsetWidth;snowglobeButton.classList.add("shaking");if(globeStatus)globeStatus.textContent="Look at the snow dancing inside! ❄";window.setTimeout(()=>snowglobeButton.classList.remove("shaking"),700);});}
+
+</script>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <main class="page">
+    <div class="garland" aria-hidden="true">
+      <span>✦</span><span>●</span><span>✧</span><span>●</span><span>✦</span><span>●</span><span>✧</span>
+    </div>
+
+    <div class="snowflake snowflake-one" aria-hidden="true">❄</div>
+    <div class="snowflake snowflake-two" aria-hidden="true">✳</div>
+    <div class="snowflake snowflake-three" aria-hidden="true">❅</div>
+
+    <header class="intro">
+      <p class="eyebrow"><span class="eyebrow-star">✦</span> A LITTLE NOTE FOR YOU <span class="eyebrow-star">✦</span></p>
+      <h1>Merry <span>Christmas!</span></h1>
+      <p class="subtitle">A tiny envelope, a big warm wish, just for you.</p>
+    </header>
+
+    <section class="card-area" aria-label="Interactive Christmas card">
+      <div class="side-decoration tree tree-left" aria-hidden="true">
+        <span class="star">★</span><span class="tree-layer layer-one"></span>
+        <span class="tree-layer layer-two"></span><span class="tree-layer layer-three"></span>
+        <span class="trunk"></span>
+      </div>
+
+      <button class="envelope" id="envelope" type="button"
+              aria-label="Open your Christmas card" aria-expanded="false">
+        <span class="envelope-back"></span>
+        <span class="letter" id="letter">
+          <img class="letter-photo" id="letterPhoto" alt="Your uploaded Christmas photo" hidden>
+          <span class="letter-holly">❧</span>
+          <span class="letter-title" id="letterTitle">A little Christmas wish</span><span class="letter-divider">✧ &nbsp; ✧ &nbsp; ✧</span>
+          <span class="letter-message" id="letterMessage">Wishing You a Merry Christmas<br>and a Happy New Year!</span>
+          <span class="letter-sender" id="letterSender" hidden></span>
+          <span class="letter-heart">♥</span>
+        </span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="envelope-seal">✦</span>
+      </button>
+
+      <div class="side-decoration gifts" aria-hidden="true">
+        <span class="gift gift-pink"><i></i></span>
+        <span class="gift gift-mint"><i></i></span>
+      </div>
+    </section>
+
+    <p class="instruction" id="instruction">Click the envelope to open your Christmas card</p>
+    <p class="status" id="status" aria-live="polite">A little surprise is waiting inside <span>♡</span></p>
+
+    <button class="close-button" id="closeButton" type="button" hidden>
+      Close the card <span aria-hidden="true">↻</span>
+    </button>
+
+    <section class="customize-panel" aria-labelledby="customizeHeading">
+      <h2 id="customizeHeading">Make this card yours <span aria-hidden="true">♡</span></h2>
+      <p>Write your own message and put it inside the Christmas card.</p>
+      <form id="customizeForm">
+        <label for="customTitle">Card title</label>
+        <input id="customTitle" name="customTitle" type="text" maxlength="45" value="A little Christmas wish" placeholder="Enter a card title">
+        <label for="customMessage">Your greeting</label>
+        <textarea id="customMessage" name="customMessage" rows="3" maxlength="180" placeholder="Write your Christmas message">Wishing You a Merry Christmas
+and a Happy New Year!</textarea>
+        <label for="customSender">From (optional)</label>
+        <input id="customSender" name="customSender" type="text" maxlength="35" placeholder="Your name">
+        <div class="customize-actions">
+          <button class="apply-button" type="submit">Apply to my card ✨</button>
+          <button class="reset-button" id="resetCard" type="button">Reset</button>
+        </div>
+        <div class="editor-divider"><span>Decorate your card</span></div>
+        <label for="cardColor">Envelope color</label>
+        <select id="cardColor" class="editor-select">
+          <option value="pink">Strawberry pink</option><option value="mint">Mint green</option><option value="lavender">Lavender</option><option value="cream">Vanilla cream</option><option value="berry">Christmas berry</option>
+        </select>
+        <label for="cardFont">Letter font</label>
+        <select id="cardFont" class="editor-select">
+          <option value="serif">Elegant serif</option><option value="sans">Soft modern</option><option value="script">Handwritten</option>
+        </select>
+        <label>Christmas stickers</label>
+        <div class="sticker-picker" id="stickerPicker" aria-label="Choose a sticker">
+          <button type="button" class="sticker-choice active" data-sticker="🎄" aria-label="Christmas tree">🎄</button>
+          <button type="button" class="sticker-choice" data-sticker="🎅" aria-label="Santa">🎅</button>
+          <button type="button" class="sticker-choice" data-sticker="🦌" aria-label="Reindeer">🦌</button>
+          <button type="button" class="sticker-choice" data-sticker="⛄" aria-label="Snowman">⛄</button>
+          <button type="button" class="sticker-choice" data-sticker="🔔" aria-label="Bell">🔔</button>
+          <button type="button" class="sticker-choice" data-sticker="❤️" aria-label="Heart">❤️</button>
+          <button type="button" class="sticker-choice" data-sticker="❄️" aria-label="Snowflake">❄️</button>
+          <button type="button" class="sticker-choice" data-sticker="🎁" aria-label="Gift">🎁</button>
+        </div>
+        <label for="cardEffect">Atmosphere effect</label>
+        <select id="cardEffect" class="editor-select">
+          <option value="snow">Gentle snowfall</option><option value="sparkle">Twinkling sparkles</option><option value="hearts">Floating hearts</option><option value="none">No extra effect</option>
+        </select>
+        <div class="customize-actions export-actions">
+          <button class="apply-button" id="downloadCard" type="button">Download card PNG ↓</button>
+          <button class="reset-button" id="musicToggle" type="button" aria-pressed="false">♫ Play Christmas music</button>
+        </div>
+        <p class="edit-feedback" id="editFeedback" aria-live="polite">You can change the words whenever you like.</p>
+      </form>
+      <span class="card-sticker" id="cardSticker" aria-hidden="true">🎄</span>
+    </section>
+
+
+    <section class="extra-studio" aria-label="More Christmas surprises">
+      <div class="studio-heading"><p class="eyebrow">LITTLE CHRISTMAS MAGIC</p><h2>More surprises for you <span>♡</span></h2><p>Make your greeting even more personal and memorable.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">💌</span><h3>Secret Message</h3><p>A little hidden wish, waiting to be discovered.</p><label for="secretInput">Your secret wish</label><textarea id="secretInput" rows="2" maxlength="160" placeholder="Write a little secret message..."></textarea><button class="feature-button" id="secretButton" type="button">Reveal secret ✨</button><p class="secret-reveal" id="secretReveal" hidden></p></article>
+        <article class="feature-card"><span class="feature-icon">📸</span><h3>A Photo to Remember</h3><p>Add a favorite memory to the inside of your card.</p><label class="upload-button" for="photoUpload">Choose a photo ↑</label><input id="photoUpload" type="file" accept="image/*" hidden><button class="text-button" id="removePhoto" type="button" hidden>Remove photo</button><p class="feature-hint" id="photoStatus">Your photo stays in this browser session.</p></article>
+        <article class="feature-card countdown-card"><span class="feature-icon">⏳</span><h3>Christmas Countdown</h3><p>Counting down to the most wonderful day.</p><div class="countdown" aria-live="polite"><div><strong id="countDays">--</strong><span>Days</span></div><div><strong id="countHours">--</strong><span>Hours</span></div><div><strong id="countMinutes">--</strong><span>Minutes</span></div><div><strong id="countSeconds">--</strong><span>Seconds</span></div></div><p class="feature-hint" id="countdownYear"></p></article>
+        <article class="feature-card gift-card"><span class="feature-icon">🎁</span><h3>Surprise Gift</h3><p>Tap the present and see what's waiting inside.</p><button class="gift-surprise" id="giftButton" type="button" aria-label="Open surprise gift"><span class="gift-box">🎁</span><span class="gift-burst" id="giftBurst" hidden>💖 ✨ ⭐</span></button><p class="gift-message" id="giftMessage" aria-live="polite">A little surprise is waiting...</p></article>
+        <article class="feature-card postcard-card"><span class="feature-icon">📮</span><h3>Christmas Postcard</h3><p>Prepare a sweet postcard for someone special.</p><label for="postcardTo">To</label><input id="postcardTo" type="text" maxlength="35" placeholder="Someone special"><label for="postcardFrom">From</label><input id="postcardFrom" type="text" maxlength="35" placeholder="Your name"><div class="postcard-preview" id="postcardPreview"><div class="postcard-stamp">✉<small>25 DEC</small></div><strong>Merry Christmas!</strong><span id="postcardAddress">To: Someone special</span><span id="postcardSignature">From: You ♡</span></div></article>
+        <article class="feature-card snowglobe-card"><span class="feature-icon">❄️</span><h3>Snow Globe</h3><p>Give the globe a shake for a little winter magic.</p><button class="snowglobe-button" id="snowglobeButton" type="button" aria-label="Shake the snow globe"><span class="snowglobe"><span class="globe-snow">❄ · ✧ · ❄</span><span class="globe-tree">🎄</span><span class="globe-base">♡</span></span></button><p class="feature-hint" id="globeStatus">Tap the globe to shake the snow.</p></article>
+      </div>
+    </section>
+
+    <footer>Made with <span aria-label="love">♥</span> and a little Christmas magic</footer>
+  <p class="audio-note">♪ Original gentle holiday melody · Press play to listen</p>
+  </main>
+</body>
+</html>
